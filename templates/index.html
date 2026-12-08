@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRI Super Resolution</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1, h2, h3 {
+            color: #17365d;
+        }
+
+        .upload {
+            margin: 25px;
+            padding: 20px;
+            border: 2px dashed #527cac;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .images img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        @media(max-width: 650px) {
+            .images {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Brain MRI Super Resolution</h1>
+
+    <p>Efficient 4× Brain MRI Super-Resolution using Multi-Domain Loss and Transfer Learning</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="upload">
+            <h3>Upload MRI Image</h3>
+
+            <input type="file" name="mri_image"
+                   accept=".png,.jpg,.jpeg" required>
+
+            <br>
+
+            <button type="submit">Enhance MRI Image</button>
+        </div>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+
+        <h2>4× MRI Super-Resolution Results</h2>
+
+        <div class="images">
+
+            <div>
+                <h3>Low-Resolution Input</h3>
+                <img src="{{ url_for('static', filename=result.original) }}">
+            </div>
+
+            <div>
+                <h3>Bicubic Interpolation</h3>
+                <img src="{{ url_for('static', filename=result.bicubic) }}">
+            </div>
+
+            <div>
+                <h3>Proposed Model Output</h3>
+                <img src="{{ url_for('static', filename=result.enhanced) }}">
+            </div>
+
+            <div>
+                <h3>Final Visually Enhanced Output</h3>
+                <img src="{{ url_for('static', filename=result.final) }}">
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
